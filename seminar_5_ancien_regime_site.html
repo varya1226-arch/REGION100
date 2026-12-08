@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Старый порядок во Франции — Интерактивный конспект (Семинар 5)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --sidebar-bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --purple: #c084fc;
+      --emerald: #34d399;
+      --rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 290px;
+      background-color: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+    }
+
+    .brand {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sources-box {
+      margin-top: 24px;
+      padding: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .sources-box strong {
+      display: block;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 290px;
+      flex: 1;
+      padding: 32px 40px;
+      max-width: 1200px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .topbar h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .search-box input {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      width: 300px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .hero-thesis {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(192, 132, 252, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-thesis h3 {
+      color: var(--accent);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .hero-thesis p {
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-cyan { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .tag-gold { background: rgba(251, 191, 36, 0.15); color: var(--gold); }
+    .tag-purple { background: rgba(192, 132, 252, 0.15); color: var(--purple); }
+    .tag-emerald { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+    .tag-rose { background: rgba(251, 113, 133, 0.15); color: var(--rose); }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 14.5px;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Flow Diagram */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .flow-step {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+
+    .flow-step strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    /* Accordion Quiz */
+    .qa-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .qa-question {
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .qa-question:hover {
+      background: var(--card-hover);
+    }
+
+    .qa-toggle {
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .qa-item.open .qa-toggle {
+      transform: rotate(180deg);
+    }
+
+    .qa-answer {
+      display: none;
+      padding: 0 20px 18px;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      border-top: 1px solid rgba(51, 65, 85, 0.5);
+      padding-top: 14px;
+    }
+
+    .qa-item.open .qa-answer {
+      display: block;
+    }
+
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .main {
+        margin-left: 0;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-badge">История • Семинар 5</span>
+    <h1>Старый порядок во Франции</h1>
+    <p>Абсолютизм: миф и политическая практика (XVII–XVIII вв.)</p>
+  </div>
+
+  <nav class="nav-list">
+    <button class="nav-btn active" onclick="switchTab('overview', this)">1. Главный тезис</button>
+    <button class="nav-btn" onclick="switchTab('myths', this)">2. Мифы vs Реальность</button>
+    <button class="nav-btn" onclick="switchTab('goubert', this)">3. Фронда и Мазарини</button>
+    <button class="nav-btn" onclick="switchTab('institutions', this)">4. Институты и налоги</button>
+    <button class="nav-btn" onclick="switchTab('kings', this)">5. От Людовика XIII к XVI</button>
+    <button class="nav-btn" onclick="switchTab('wars', this)">6. Войны и кризис</button>
+    <button class="nav-btn" onclick="switchTab('quiz', this)">7. Самопроверка (8 вопросов)</button>
+  </nav>
+
+  <div class="sources-box">
+    <strong>Источники конспекта:</strong>
+    • Н. Хэншелл «Миф абсолютизма»<br>
+    • П. Губер «Мазарини» (гл. 3–4)<br>
+    • А. Чудинов «Старый порядок во Франции»
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <h2 id="page-title">Главный тезис и ответ на вопрос семинара</h2>
+      <p id="page-subtitle">Можно ли назвать власть королей Франции эпохи Старого порядка абсолютной?</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Поиск по конспекту (напр. Мопу, талья)..." oninput="handleSearch(this.value)" />
+    </div>
+  </header>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-section active">
+    <div class="hero-thesis">
+      <h3>Ключевой вывод: власть королей не была абсолютной на практике</h3>
+      <p>
+        Согласно концепции британского историка <strong>Николаса Хэншелла</strong> («Миф абсолютизма»), представление о неограниченном королевском деспотизме во Франции — это историографический миф XIX века. Юридически король считался «свободным от законов» (<em>legibus solutus</em>) в том смысле, что над ним не было земного судьи, но на практике он правил <strong>корпоративным обществом</strong> и был связан «фундаментальными законами королевства», традиционными привилегиями провинций, сословий, церкви и судебных корпораций (парламентов).
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Что такое «Старый порядок»?</span>
+          <span class="tag tag-cyan">Понятие</span>
+        </div>
+        <p><strong>Ancien Régime</strong> — политико-правовая и социальная система Франции с конца XV века до Великой французской революции 1789 года.</p>
+        <ul>
+          <li>Сам термин придумали революционеры в 1789–1790 гг., чтобы противопоставить «устаревшее» прошлое новому строю.</li>
+          <li>Франция не была унитарным государством: она оставалась мозаикой провинций, каждая из которых при присоединении сохраняла свои законы, меры веса и налоговые льготы.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Англия vs Франция по Н. Хэншеллу</span>
+          <span class="tag tag-gold">Сравнение</span>
+        </div>
+        <p>Традиционная схема противопоставляет «свободную парламентскую Англию» и «деспотическую абсолютистскую Францию».</p>
+        <ul>
+          <li>Хэншелл доказывает: в обеих странах монархия держалась на <strong>консенсусе и компромиссе с элитами</strong>.</li>
+          <li>Французский король не мог ввести новый постоянный налог без согласия корпораций так же, как английский король — без парламента.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MYTHS VS REALITY -->
+  <section id="tab-myths" class="tab-section">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Сфера управления</th>
+            <th>Миф «абсолютизма»</th>
+            <th>Реальность Старого порядка (Н. Хэншелл)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Законодательство и суды</strong></td>
+            <td>Король единолично издаёт любые законы; Генеральные штаты не созываются с 1614 г., значит сопротивления нет.</td>
+            <td>Законы вступали в силу только после проверки и регистрации в <strong>парламентах</strong> (высших судах), обладавших правом ремонстраций и защиты традиций.</td>
+          </tr>
+          <tr>
+            <td><strong>Налогообложение</strong></td>
+            <td>Монарх произвольно облагает подданных любыми налогами.</td>
+            <td>Король не мог отменить налоговые иммунитеты дворянства, духовенства и провинций (<em>pays d’état</em>); новые налоги вводились лишь как временные военные меры.</td>
+          </tr>
+          <tr>
+            <td><strong>Управление на местах</strong></td>
+            <td>Интенданты полностью заменили местное самоуправление и создали жёсткую вертикаль.</td>
+            <td>Интенданты лишь исправляли сбои старой системы и работали в постоянном контакте с местными элитами и провинциальными штатами.</td>
+          </tr>
+          <tr>
+            <td><strong>Отношения со знатью</strong></td>
+            <td>Людовик XIV «сломал» аристократию и превратил её в бесправных придворных в Версале.</td>
+            <td>Версаль был системой взаимного патроната: король распределял пенсии, должности и титулы, поддерживая баланс «дворянства шпаги» и «дворянства мантии».</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: GOUBERT & FRONDE -->
+  <section id="tab-goubert" class="tab-section">
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <span class="card-title">Фронда (1648–1653) и политика кардинала Мазарини</span>
+        <span class="tag tag-purple">П. Губер «Мазарини», гл. 3–4</span>
+      </div>
+      <p>
+        Масштабный социально-политический кризис в период малолетства Людовика XIV при регентстве Анны Австрийской и первого министра Джулио Мазарини. Причины: истощение страны из-за войны с Испанией, налоговый гнёт и попытка правительства урезать жалованье судейских чиновников.
+      </p>
+      <div class="grid-2" style="margin-top: 14px; margin-bottom: 0;">
+        <div class="flow-step">
+          <strong>Этап 1. Парламентская Фронда (1648–1649)</strong>
+          Бунт Парижского парламента и судейских корпораций, выдвинувших программу ограничения произвольных налогов и арестов без суда. Завершилась компромиссным Рюэльским миром.
+        </div>
+        <div class="flow-step">
+          <strong>Этап 2. Фронда принцев (1650–1653)</strong>
+          Мятеж высшей аристократии и принцев крови во главе с <strong>принцем Конде</strong>, стремившихся отстранить Мазарини и вернуть феодальную вольницу.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Финансовая механика по П. Губеру</span>
+          <span class="tag tag-gold">Откупщики и должности</span>
+        </div>
+        <ul>
+          <li><strong>Откупщики (<em>traitants / partisans</em>):</strong> Частные финансисты авансом кредитовали казну под огромный процент, а затем сами собирали налоги с населения.</li>
+          <li><strong>Веналитет и полетта:</strong> Продажа государственных должностей и налог <em>полетта</em> (с 1604 г.) сделали должности наследственными — король не мог свободно увольнять судей.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Почему победил Мазарини и уроки Фронды</span>
+          <span class="tag tag-emerald">Итоги кризиса</span>
+        </div>
+        <ul>
+          <li><strong>Раскол оппозиции:</strong> Судьи боялись анархии и крестьянских бунтов, поэтому не поддержали мятеж принцев; Мазарини умело перекупал вождей оппозиции.</li>
+          <li><strong>Урок для Людовика XIV:</strong> Элиты нельзя раздавить силой — их нужно разделять и удерживать в орбите королевского патроната.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INSTITUTIONS & TAXES -->
+  <section id="tab-institutions" class="tab-section">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Французские парламенты</span>
+          <span class="tag tag-cyan">Ключевой институт</span>
+        </div>
+        <ul>
+          <li>Это <strong>не парламент в английском смысле</strong>, а 13 высших королевских апелляционных судов (главный — Парижский).</li>
+          <li><strong>Регистрация и ремонстрации:</strong> Ни один королевский эдикт не действовал без проверки и внесения в реестр парламента. Судьи могли направить королю протест — <em>ремонстрацию</em>.</li>
+          <li><strong>«Ложе справедливости» (<em>lit de justice</em>):</strong> Церемония, на которой король лично являлся в суд и принудительно регистрировал указ, временно забирая делегированную судьям власть.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Налоговая система и крестьяне</span>
+          <span class="tag tag-rose">Социальная структура</span>
+        </div>
+        <ul>
+          <li><strong>Талья (<em>taille</em>):</strong> Главный прямой налог. На севере (<em>pays d’élection</em>) — персональный (дворяне и клир освобождены); на юге (<em>pays d’état</em>) — поземельный.</li>
+          <li><strong>Габель (<em>gabelle</em>) и эды:</strong> Налог на соль (с обязательной нормой покупки в одних регионах и полным освобождением в Бретани) и косвенные сборы.</li>
+          <li><strong>Положение крестьян (80% населения):</strong> Лично свободны (крепостного права почти не осталось), но несли тройной гнёт: королевские налоги, церковную десятину и сеньориальные платежи (ценз, шампар, баналитеты).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: KINGS -->
+  <section id="tab-kings" class="tab-section">
+    <div class="filter-bar">
+      <button class="filter-pill active" onclick="filterKings('all', this)">Все правители</button>
+      <button class="filter-pill" onclick="filterKings('louis13', this)">Людовик XIII и Ришелье</button>
+      <button class="filter-pill" onclick="filterKings('louis14', this)">Людовик XIV и Кольбер</button>
+      <button class="filter-pill" onclick="filterKings('louis15', this)">Людовик XV</button>
+      <button class="filter-pill" onclick="filterKings('louis16', this)">Людовик XVI</button>
+    </div>
+
+    <div class="grid-2" id="kings-container">
+      <!-- Louis XIII -->
+      <div class="card king-card" data-king="louis13">
+        <div class="card-header">
+          <span class="card-title">Людовик XIII и кардинал Ришелье (1610–1643)</span>
+          <span class="tag tag-cyan">С. 30–34</span>
+        </div>
+        <p><strong>Задача:</strong> Восстановление суверенитета короны после смуты регентства Марии Медичи.</p>
+        <ul>
+          <li><strong>Усмирение грандов:</strong> Казнь Монморанси-Бутвиля в 1627 г. за дуэль — закон един и для высшей знати.</li>
+          <li><strong>Гугеноты:</strong> Взятие Ла-Рошели (1628) — ликвидация военно-политической автономии протестантов при сохранении свободы вероисповедания.</li>
+          <li><strong>Интенданты:</strong> С 1630-х гг. рассылаются в провинции для контроля чрезвычайных военных налогов и армии.</li>
+          <li><strong>Парламенты:</strong> Эдикт 1641 г. запретил вмешиваться в государственные дела без приглашения короля.</li>
+          <li><strong>Парадокс эпохи:</strong> Для армии в 80 тыс. человек нужны деньги, поэтому Ришелье шёл на компромиссы (в 1631 г. Бургундия и Прованс выкупили право самим распределять налоги).</li>
+        </ul>
+      </div>
+
+      <!-- Louis XIV -->
+      <div class="card king-card" data-king="louis14">
+        <div class="card-header">
+          <span class="card-title">Людовик XIV и реформы Кольбера (1643–1715)</span>
+          <span class="tag tag-gold">С. 63–67, 180–181</span>
+        </div>
+        <p><strong>Задача:</strong> Управлять элитами так, чтобы не допустить повторения Фронды (1648–1653).</p>
+        <ul>
+          <li><strong>Версаль как инструмент:</strong> Центр придворного патроната, где знать конкурировала за должности и милости короля.</li>
+          <li><strong>Союз двух элит:</strong> Опора одновременно на «дворянство мантии» (государственные секретари) и «дворянство шпаги» (аристократия).</li>
+          <li><strong>Ограничение ремонстраций (1673):</strong> Разрешены только <em>после</em> регистрации эдиктов, но суды сохранили автономию.</li>
+          <li><strong>Меркантилизм Кольбера:</strong> Развитие мануфактур, флота, экспорта и контроль откупщиков, но без отмены налоговых привилегий регионов.</li>
+          <li><strong>Налоговые пределы:</strong> Капитация (1695) и десятина (1710) вводились лишь как временные меры военного времени.</li>
+        </ul>
+      </div>
+
+      <!-- Louis XV -->
+      <div class="card king-card" data-king="louis15">
+        <div class="card-header">
+          <span class="card-title">Людовик XV: кризис элит и «революция Мопу» (1715–1774)</span>
+          <span class="tag tag-purple">С. 84</span>
+        </div>
+        <p><strong>Проблема:</strong> Регент герцог Орлеанский в 1715 г. вернул парламентам право ремонстраций, и те перешли в наступление (требование финотчёта в 1717 г., критика Джона Ло в 1718 г.).</p>
+        <ul>
+          <li><strong>Раскол при дворе:</strong> Борьба партии «благочестивых» (<em>dévots</em>, за королеву и иезуитов) против фракции мадам де Помпадур (за парламенты, янсенистов и Просвещение).</li>
+          <li><strong>Провал налоговых реформ:</strong> Проекты Машо и Бертена (введение <em>двадцатины</em> — 5% налога на все доходы) блокировались парламентами (конфликты 1753, 1763, роспуск парламента Бретани в 1766 г.).</li>
+          <li><strong>Революция Мопу (20 января 1771 г.):</strong> Канцлер Мопу распустил Парижский парламент, сослал судей и заменил их назначаемыми чиновниками на жалованье. Это вызвало обвинения короны в деспотизме.</li>
+        </ul>
+      </div>
+
+      <!-- Louis XVI -->
+      <div class="card king-card" data-king="louis16">
+        <div class="card-header">
+          <span class="card-title">Людовик XVI: реформы и крах 1788 года (1774–1792)</span>
+          <span class="tag tag-rose">С. 90–92</span>
+        </div>
+        <p><strong>Проблема:</strong> Острейший финансовый дефицит после войны за независимость США и неспособность короля балансировать придворные фракции (усугублённая замкнутостью круга Марии-Антуанетты).</p>
+        <ul>
+          <li><strong>Тюрго (1774–1776):</strong> «Шесть эдиктов» (свобода торговли зерном, отмена цехов). Смещён из-за придворных интриг и сопротивления парламентов.</li>
+          <li><strong>Неккер:</strong> Ставка на займы вместо реформ; публикация бюджета в 1781 г. (<em>Compte rendu au roi</em>).</li>
+          <li><strong>Калонн (1783–1787) и Бриенн:</strong> Попытка ввести единый земельный налог на все сословия через Собрание нотаблей (1787) провалилась.</li>
+          <li><strong>Роковая ошибка 1788 г.:</strong> Отмена права парламентов на регистрацию и ремонстрации. Возмущённая аристократия прекратила кредитовать казну → банкротство → созыв Генеральных штатов в 1789 г.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: WARS & MECHANISM -->
+  <section id="tab-wars" class="tab-section">
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <span class="card-title">Универсальный механизм влияния войн на Старый порядок</span>
+        <span class="tag tag-rose">Причинно-следственная цепочка</span>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <strong>1. Внешняя война</strong>
+          Рост численности армии и флота.
+        </div>
+        <div class="flow-step">
+          <strong>2. Дефицит бюджета</strong>
+          Рост госдолга и зависимость от займов.
+        </div>
+        <div class="flow-step">
+          <strong>3. Попытка налоговой реформы</strong>
+          Стремление обложить налогом привилегированные сословия.
+        </div>
+        <div class="flow-step">
+          <strong>4. Сопротивление корпораций</strong>
+          Блокировка реформ парламентами и штатами → политический кризис.
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Монарх</th>
+            <th>Войны и годы</th>
+            <th>Внутренние и финансовые последствия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Людовик XIII</strong></td>
+            <td>
+              • Тридцатилетняя война (1618–1648; прямое вступление Франции в <strong>1635 г.</strong>)<br>
+              • Франко-испанская война (1635–1659)
+            </td>
+            <td>Рост армии до 80 тыс. человек, введение чрезвычайных налогов, рассылка интендантов в провинции, торг с Бургундией и Провансом за налоговые права.</td>
+          </tr>
+          <tr>
+            <td><strong>Людовик XIV</strong></td>
+            <td>
+              • Деволюционная война (1667–1668)<br>
+              • Голландская война (1672–1678)<br>
+              • Война за объединение (1683–1684)<br>
+              • Война Аугсбургской лиги (1688–1697)<br>
+              • Война за испанское наследство (1701–1714)
+            </td>
+            <td>Колоссальный рост госдолга, истощение казны, вынужденное введение временных всесословных налогов — капитации (1695) и десятины (1710).</td>
+          </tr>
+          <tr>
+            <td><strong>Людовик XV</strong></td>
+            <td>
+              • Война за польское наследство (1733–1738)<br>
+              • Война за австрийское наследство (1740–1748)<br>
+              • <strong>Семилетняя война (1756–1763)</strong>
+            </td>
+            <td>Тяжёлый финансовый и внешнеполитический удар (потеря колоний), острые конфликты с парламентами из-за налога «двадцатина» (1753, 1763, 1766).</td>
+          </tr>
+          <tr>
+            <td><strong>Людовик XVI</strong></td>
+            <td>
+              • <strong>Война за независимость США (1778–1783)</strong>
+            </td>
+            <td>Геополитический успех против Британии, но окончательный подрыв финансов короны, приведший к неплатёжеспособности и кризису 1787–1789 гг.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 7: QUIZ -->
+  <section id="tab-quiz" class="tab-section">
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <span class="card-title">Интерактивные контрольные вопросы для самопроверки</span>
+        <span class="tag tag-emerald">Нажмите на вопрос, чтобы открыть ответ</span>
+      </div>
+      <p>Проверьте себя перед семинаром по всем ключевым тезисам Н. Хэншелла и П. Губера.</p>
+    </div>
+
+    <div id="quiz-list">
+      <div class="qa-item" onclick="this.classList.toggle('open')">
+        <div class="qa-question">
+          <span>1. Почему присоединение провинции к Франции не означало полной централизации?</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          Присоединяя территории (например, Бургундию в 1472 г. или Бретань в 1532 г.), король специальными соглашениями обязывался сохранять их местные права, законы и налоговые привилегии. Провинциальные штаты и корпорации продолжали действовать, поэтому до 1789 г. Франция оставалась скорее географическим понятием, чем единым национальным государством.
+        </div>
+      </div>
+
+      <div class="qa-item" onclick="this.classList.toggle('open')">
+        <div class="qa-question">
+          <span>2. В чём заключалось политическое значение французских парламентов?</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          Французские парламенты были не законодательными собраниями, а высшими судебными палатами с правом проверять и регистрировать королевские эдикты. Без регистрации закон не вступал в силу. Парламенты могли направлять королю возражения (ремонстрации), издавать собственные постановления (<em>arrêts</em>) и защищать традиционные права и привилегии подданных.
+        </div>
+      </div>
+
+      <div class="qa-item" onclick="this.classList.toggle('open')">
+        <div class="qa-question">
+          <span>3. Зачем Ришелье усиливал институт интендантов в 1630-е годы?</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          Вступление Франции в Тридцатилетнюю войну (1635) потребовало резкого увеличения армии и сбора чрезвычайных налогов. Интенданты направлялись в провинции для надзора за сбором налогов, военными командирами и исполнением королевских указов. Однако, по Хэншеллу, они не создали новую бюрократию с нуля, а лишь исправляли сбои старой системы в сотрудничестве с местными элитами.
+        </div>
+      </div>
+
+      <div class="qa-item" onclick="this.classList.toggle('open')">
+        <div class="qa-question">
+          <span>4. Почему Фронда (1648–1653) потерпела поражение и чему она научила Людовика XIV?</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          Противники короны (судьи Парижского парламента на первом этапе и принцы крови во главе с Конде на втором) преследовали разные сословные цели и не смогли создать устойчивую коалицию, чем воспользовался Мазарини (как подробно показывает П. Губер). Фронда научила Людовика XIV, что формальных полномочий недостаточно: чтобы править, нужно раскалывать оппозицию и удерживать элиты в орбите придворного патроната.
+        </div>
+      </div>
+
+      <div class="qa-item" onclick="this.classList.toggle('open')">
+        <div class="qa-question">
+          <span>5. Как Людовик XIV управлял дворянством без его уничтожения?</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          Через придворную систему Версаля, патронат и распределение должностей, пенсий и титулов. При этом король опирался на баланс двух групп элит: «дворянства мантии» (госсекретари и чиновники) и «дворянства шпаги» (старая военная аристократия), не позволяя ни одной из фракций монополизировать власть.
+        </div>
+      </div>
+
+      <div class="qa-item" onclick="this.classList.toggle('open')">
+        <div class="qa-question">
+          <span>6. Почему налоговая политика Людовика XIV опровергает идею неограниченного абсолютизма?</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          Даже «Король-Солнце» не мог произвольно облагать имущество подданных постоянными налогами. Вводя всесословные налоги — капитацию (1695) и десятину (1710) — он был вынужден публично заверять богословов Сорбонны, что это лишь временные чрезвычайные меры военного времени, не отменяющие традиционных привилегий.
+        </div>
+      </div>
+
+      <div class="qa-item" onclick="this.classList.toggle('open')">
+        <div class="qa-question">
+          <span>7. В чём заключалась главная политическая проблема правления Людовика XV?</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          В неспособности последовательно поддерживать реформы из-за острой борьбы придворных фракций («благочестивые» против группы мадам де Помпадур) и сопротивления парламентов (которым регент в 1715 г. вернул право ремонстраций). Попытка решить конфликт силой через «революцию Мопу» (1771) лишь усилила обвинения монархии в деспотизме.
+        </div>
+      </div>
+
+      <div class="qa-item" onclick="this.classList.toggle('open')">
+        <div class="qa-question">
+          <span>8. Какова роковая ошибка Людовика XVI в трактовке Н. Хэншелла?</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          Неумение управлять придворными группировками (усугублённое замкнутостью круга Марии-Антуанетты) и, главное, решение 1788 года об отмене права парламентов на регистрацию и ремонстрацию эдиктов. Возмущённые аристократы прекратили предоставлять короне займы, что лишило государство кредита и вынудило созвать Генеральные штаты в 1789 году. При этом в наказах 1789 г. подданные требовали не свержения монархии, а восстановления традиционных прав.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const tabMeta = {
+    overview: {
+      title: "Главный тезис и ответ на вопрос семинара",
+      subtitle: "Можно ли назвать власть королей Франции эпохи Старого порядка абсолютной?"
+    },
+    myths: {
+      title: "Мифы vs Реальность (Н. Хэншелл)",
+      subtitle: "Критика четырёх признаков традиционного абсолютизма"
+    },
+    goubert: {
+      title: "Пьер Губер «Мазарини» (Главы 3–4)",
+      subtitle: "Социально-финансовая практика управления в 1643–1661 гг."
+    },
+    institutions: {
+      title: "Корпорации, Парламенты и Налоги",
+      subtitle: "Институциональные ограничители королевской власти"
+    },
+    kings: {
+      title: "Эволюция власти: Людовик XIII — Людовик XVI",
+      subtitle: "От восстановления суверенитета к кризису 1788–1789 гг."
+    },
+    wars: {
+      title: "Войны и финансовый кризис монархии",
+      subtitle: "Хронология конфликтов четырёх королей и их внутренние последствия"
+    },
+    quiz: {
+      title: "Самопроверка к семинару",
+      subtitle: "8 ключевых вопросов и развёрнутых ответов по материалам источников"
+    }
+  };
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    
+    document.getElementById('tab-' + tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+
+    document.getElementById('page-title').textContent = tabMeta[tabId].title;
+    document.getElementById('page-subtitle').textContent = tabMeta[tabId].subtitle;
+  }
+
+  function filterKings(kingId, pill) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+
+    document.querySelectorAll('.king-card').forEach(card => {
+      if (kingId === 'all' || card.dataset.king === kingId) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function handleSearch(query) {
+    const q = query.trim().toLowerCase();
+    const cards = document.querySelectorAll('.card, .qa-item, tbody tr');
+    
+    if (!q) {
+      cards.forEach(el => el.style.display = '');
+      return;
+    }
+
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.add('active'));
+    document.getElementById('page-title').textContent = "Результаты поиска: «" + query + "»";
+    document.getElementById('page-subtitle').textContent = "Отображаются все блоки, содержащие запрос";
+
+    cards.forEach(el => {
+      const text = el.textContent.toLowerCase();
+      el.style.display = text.includes(q) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
